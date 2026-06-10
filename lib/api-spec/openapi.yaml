@@ -1131,13 +1131,55 @@ components:
         blockedReason:
           type: string
           nullable: true
+        errorType:
+          type: string
+          nullable: true
+        errorMessage:
+          type: string
+          nullable: true
         consecutiveFailures:
+          type: integer
+        consecutiveSuccesses:
           type: integer
         uptime24h:
           type: number
           description: Uptime percentage over the last 24 hours
         openIncidentId:
           type: integer
+          nullable: true
+        monitoringPaused:
+          type: boolean
+        monitoringPausedAt:
+          type: string
+          format: date-time
+          nullable: true
+        monitoringPausedBy:
+          type: string
+          nullable: true
+        currentlyFine:
+          type: boolean
+        currentlyFineAt:
+          type: string
+          format: date-time
+          nullable: true
+        currentlyFineBy:
+          type: string
+          nullable: true
+        alsoShop:
+          type: boolean
+        productCheckEnabled:
+          type: boolean
+        serverId:
+          type: integer
+          nullable: true
+        serverCode:
+          type: string
+          nullable: true
+        serverName:
+          type: string
+          nullable: true
+        serverColor:
+          type: string
           nullable: true
       required:
         - id
@@ -1148,7 +1190,12 @@ components:
         - region
         - overallStatus
         - consecutiveFailures
+        - consecutiveSuccesses
         - uptime24h
+        - monitoringPaused
+        - currentlyFine
+        - alsoShop
+        - productCheckEnabled
 
     CheckResult:
       type: object
