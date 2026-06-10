@@ -206,6 +206,7 @@ async function buildSiteStatus(site: Site, serverMap?: Map<number, { id: number;
     currentlyFineAt: site.currentlyFineAt ? site.currentlyFineAt.toISOString() : null,
     currentlyFineBy: site.currentlyFineBy ?? null,
     alsoShop: site.alsoShop,
+    productCheckEnabled: site.productCheckEnabled ?? false,
     ...base,
     sslStatus,
     sslDaysRemaining,
